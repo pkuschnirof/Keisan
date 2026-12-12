@@ -1,0 +1,71 @@
+name: CI
+
+# The engine has no runtime dependencies, so `npm ci --ignore-scripts` covers it and there is
+# nothing to compile. The console is the only workspace with a build.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci --ignore-scripts
+      - run: npm test
+
+  test-console:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci --ignore-scripts
+      - run: npm run test:web
+
+  build-console:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci --ignore-scripts
+      - run: npm run build:web
+
+  conform:
+    # Evaluates each profile model under 300 valid orders and compares the whole value set. A
+    # disagreement fails the job and the output carries the cell and the order that produced it.
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        profile: [forecast, capacity]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci --ignore-scripts
+      - run: node apps/api/src/cli/conform.js --profile=${{ matrix.profile }} --orders=300
+
+  baseline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci --ignore-scripts
+      - run: node apps/api/src/cli/baseline.js --rows=20
+      - run: node apps/api/src/cli/evaluate.js --sheet=Summary

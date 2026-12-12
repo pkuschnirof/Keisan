@@ -1,0 +1,34 @@
+{
+  "name": "keisan",
+  "version": "0.3.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "Keisan -- a calculation engine over a dependency graph. The model is declarative data: sheets of cells and formulas, evaluated in a deterministic order.",
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "npm --workspace apps/api test",
+    "test:web": "npm --workspace apps/web test",
+    "test:all": "npm --workspace apps/api test && npm --workspace apps/web test",
+    "serve": "node apps/api/src/cli/serve.js",
+    "evaluate": "node apps/api/src/cli/evaluate.js",
+    "explain": "node apps/api/src/cli/explain.js",
+    "conform": "node apps/api/src/cli/conform.js",
+    "baseline": "node apps/api/src/cli/baseline.js",
+    "dev:web": "npm --workspace apps/web run dev",
+    "build:web": "npm --workspace apps/web run build"
+  },
+  "keywords": [
+    "calculation-engine",
+    "dependency-graph",
+    "formulas",
+    "fixed-point",
+    "provenance",
+    "topological-order"
+  ]
+}

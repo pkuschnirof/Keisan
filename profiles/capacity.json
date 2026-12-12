@@ -1,0 +1,13 @@
+{
+  "name": "capacity",
+  "model": "capacity-plan",
+  "port": 4301,
+  "conformance": { "orders": 150, "seed": 991 },
+  "generated": {
+    "seed": 4471,
+    "sheets": 6,
+    "rows": 60,
+    "columns": 6,
+    "cycles": 2
+  }
+}
