@@ -1,6 +1,6 @@
 /**
  * The shape a function receives its arguments in. A reference and a range
- * arrive differently on purpose: `SUM` needs every cell of a range, and `ROUND`
+ * arrive differently: `SUM` needs every cell of a range, and `ROUND`
  * needs to refuse one rather than silently take its first cell.
  */
 

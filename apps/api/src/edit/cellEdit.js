@@ -3,7 +3,7 @@
  * then the two value sets are compared so the result says which cells moved
  * rather than only that something did.
  *
- * `evaluated` and `changed` are reported separately on purpose: they are the
+ * `evaluated` and `changed` are reported separately: they are the
  * two figures that describe what an edit costs, and the ratio between them is
  * the one worth watching as a model grows.
  */

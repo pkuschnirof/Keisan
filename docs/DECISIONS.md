@@ -69,7 +69,7 @@ translate, a name that resolves to nothing addressable. Those are load failures,
 properties of the model rather than of a value, and a model that half-loads leaves a hole for
 whoever writes to it to find.
 
-**The one that is deliberately not a load failure.** A reference to a sheet that does not exist is
+**The one that is not a load failure.** A reference to a sheet that does not exist is
 `#REF!` rather than a refused load. It is a value-level fact — the cell has no value — and the
 model is otherwise sound; a later edit can create the sheet. Early on this returned *blank*, which
 is wrong in the way the engine is built not to be: blank is zero in arithmetic, so a mistyped sheet
